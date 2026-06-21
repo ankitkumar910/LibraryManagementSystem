@@ -4,6 +4,7 @@ import org.librarymanagementsystem.dao.MemberDao;
 import org.librarymanagementsystem.entity.Member;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Scanner;
 
 public class MemberService {
@@ -51,5 +52,49 @@ public class MemberService {
             System.out.println("Invalid choice.");
             return;
         }
+    }
+
+    public void searchMember(Scanner sc) {
+       System.out.println("""
+               Search member by 
+               1. Name
+               2. Email
+               Your Choice :
+               """);
+               List<Member> list;
+               int choice = sc.nextInt();
+               sc.nextLine();
+               if (choice == 1) {
+                System.out.println("Enter name ");
+                String name = sc.nextLine();
+                list = memberDao.findByName(name);
+               }else if(choice == 2){
+                System.out.println("Enter email ");
+                String email = sc.nextLine();
+                list = memberDao.findByEmail(email);
+               
+               }else{
+                System.out.println("invalid choice.");
+                return;
+               }
+
+               if(list.isEmpty()){
+                System.out.println("No member found.");
+                return;
+               }
+               System.out.println("Here are results matched. \n");
+               for (Member member : list) {
+                System.out.println("Id : "+member.getId());
+                System.out.println("Name : "+member.getName());
+                System.out.println("Phone : " + member.getPhone());
+                System.out.println("Email : "+member.getEmail());
+                System.out.println("Joining Date : "+member.getJoinDate());
+                System.out.println();
+               }
+    }
+
+    public boolean isPresent(int memberId) {
+     
+        return memberDao.findById(memberId) != null;
     }
 }

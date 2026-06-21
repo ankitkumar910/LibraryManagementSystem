@@ -10,12 +10,12 @@ public class IssueRecord {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;
-    LocalDate issueDate;
+    LocalDate issueDate ;
     LocalDate dueDate;
     LocalDate returnDate;
 
     @Enumerated(EnumType.STRING)
-    Status status;
+    Status status  = Status.Issued;
     @JoinColumn(name = "book")
     @ManyToOne(cascade = CascadeType.ALL)
     Book book;
@@ -24,13 +24,18 @@ public class IssueRecord {
     @ManyToOne(cascade = CascadeType.ALL)
     Member member;
 
-    public IssueRecord(LocalDate issueDate, LocalDate dueDate, LocalDate returnDate, Status status) {
+    public IssueRecord(LocalDate issueDate, LocalDate dueDate,Member member2,Book book) {
+        
         this.issueDate = issueDate;
         this.dueDate = dueDate;
-        this.returnDate = returnDate;
-        this.status = status;
+        this.member = member2;
+        this.book = book;
+        
     }
 
+    protected  IssueRecord(){
+
+    }
     public int getId() {
         return id;
     }
@@ -85,5 +90,18 @@ public class IssueRecord {
 
     public void setMember(Member member) {
         this.member = member;
+    }
+
+    @Override
+    public String toString() {
+        return "IssueRecord{" +
+                "id=" + id +
+                ", issueDate=" + issueDate +
+                ", dueDate=" + dueDate +
+//                ", returnDate=" + returnDate +
+                ", status=" + status +
+                ", book=" + book +
+                ", member=" + member +
+                '}';
     }
 }

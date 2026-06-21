@@ -21,77 +21,152 @@ public class App
         BookService bookService = new BookService();
         MemberService memberService = new MemberService();
 
-        while (true) {
-            int choice = choicePicker(sc);
+        int keep = 1;
+        while (keep == 1) {
+            int category = mainMenuPicker(sc);
 
-            switch (choice) {
-                // Book Management
-                case 1 -> bookService.addBook(sc, email);
-                case 2 -> bookService.updateBook(sc, email);
-                case 3 -> System.out.println("Delete book — not implemented yet.");
-                case 4 -> System.out.println("Search book — not implemented yet.");
-                case 5 -> bookService.showAllBooks();
-                case 6 -> System.out.println("Show available books — not implemented yet.");
+            if (category == 0) {
+                System.out.println("Goodbye!");
+                return;
+            }
 
-                // Member Management
-                case 7 -> memberService.addMember(sc, email);
-                case 8 -> memberService.updateMember(sc, email);
-                case 9 -> System.out.println("Delete member — not implemented yet.");
-                case 10 -> System.out.println("Search member — not implemented yet.");
-
-                // Issue / Return
-                case 11 -> System.out.println("Issue book — not implemented yet.");
-                case 12 -> System.out.println("Return book — not implemented yet.");
-
-                // Reports
-                case 13 -> System.out.println("Show issued books — not implemented yet.");
-                case 14 -> System.out.println("Show books issued by member — not implemented yet.");
-                case 15 -> System.out.println("Show overdue books — not implemented yet.");
-                case 16 -> System.out.println("Most borrowed books — not implemented yet.");
-
-                // Exit
-                case 0 -> {
-                    System.out.println("Goodbye!");
-                    return;
-                }
-
+            switch (category) {
+                case 1 -> handleBookMenu(sc, bookService, email);
+                case 2 -> handleMemberMenu(sc, memberService, email);
+                case 3 -> handleRecordMenu(sc, bookService);
+                case 4 -> handleReportsMenu(sc, bookService);
                 default -> System.out.println("Invalid choice.");
             }
+
+            System.out.println("\n\nWant to keep running the program?\n" +
+                               "Press 1 to keep alive the program, otherwise press any other key.");
+            keep = sc.nextInt();
+            sc.nextLine();
+        }
+
+    }
+
+    private static void handleBookMenu(Scanner sc, BookService bookService, String email) {
+        int choice = bookMenuPicker(sc);
+        if (choice == 0) return;
+
+        switch (choice) {
+            case 1 -> bookService.addBook(sc, email);
+            case 2 -> bookService.updateBook(sc, email);
+            case 3 -> System.out.println("Delete book — Will be available soon.");
+            case 4 -> bookService.searchBook(sc);
+            case 5 -> bookService.showAllBooks();
+            case 6 -> bookService.showAllAvailableBook();
+            default -> System.out.println("Invalid choice.");
         }
     }
 
-    private static int choicePicker(Scanner sc) {
-        String prompt = """
+    private static void handleMemberMenu(Scanner sc, MemberService memberService, String email) {
+        int choice = memberMenuPicker(sc);
+        if (choice == 0) return;
 
-           
+        switch (choice) {
+            case 1 -> memberService.addMember(sc, email);
+            case 2 -> memberService.updateMember(sc, email);
+            case 3 -> System.out.println("Delete member — not implemented yet.");
+            case 4 -> memberService.searchMember(sc);
+            default -> System.out.println("Invalid choice.");
+        }
+    }
+
+    private static void handleRecordMenu(Scanner sc, BookService bookService) {
+        int choice = recordMenuPicker(sc);
+        if (choice == 0) return;
+
+        switch (choice) {
+            case 1 -> bookService.issueBook(sc);
+            case 2 -> bookService.returnBook(sc);
+            default -> System.out.println("Invalid choice.");
+        }
+    }
+
+    private static void handleReportsMenu(Scanner sc, BookService bookService) {
+        int choice = reportsMenuPicker(sc);
+        if (choice == 0) return;
+
+        switch (choice) {
+            case 1 -> bookService.showIssuedBooks(sc);
+            case 2 -> bookService.showIssuedBooksByMember(sc);
+            case 3 -> bookService.showOverDueBooks();
+            case 4 -> bookService.showMostBorrowedBook();
+            default -> System.out.println("Invalid choice.");
+        }
+    }
+
+    private static int mainMenuPicker(Scanner sc) {
+        String prompt = """
+                MAIN MENU ---
+                  1. Book Management
+                  2. Member Management
+                  3. Record Management
+                  4. Reports
+                  0. Exit
+                  Your choice:""";
+        System.out.print(prompt);
+        int choice = sc.nextInt();
+        sc.nextLine();
+        return choice;
+    }
+
+    private static int bookMenuPicker(Scanner sc) {
+        String prompt = """
                 BOOK MANAGEMENT ---
-                  1. Add a book✅
-                  2. Update book✅
+                  1. Add a book
+                  2. Update book
                   3. Delete book
                   4. Search book
-                  5. Show all books✅
+                  5. Show all books
                   6. Show available books
+                  0. Back to main menu
+                  Your choice:""";
+        System.out.print(prompt);
+        int choice = sc.nextInt();
+        sc.nextLine();
+        return choice;
+    }
 
+    private static int memberMenuPicker(Scanner sc) {
+        String prompt = """
                 MEMBER MANAGEMENT ---
-                  7. Add a member✅
-                  8. Update member✅
-                  9. Delete member
-                 10. Search member (name/email)
+                  1. Add a member
+                  2. Update member
+                  3. Delete member
+                  4. Search member
+                  0. Back to main menu
+                  Your choice:""";
+        System.out.print(prompt);
+        int choice = sc.nextInt();
+        sc.nextLine();
+        return choice;
+    }
 
-                ISSUE / RETURN ---
-                 11. Issue book
-                 12. Return book
+    private static int recordMenuPicker(Scanner sc) {
+        String prompt = """
+                RECORD MANAGEMENT ---
+                  1. Issue book
+                  2. Return book
+                  0. Back to main menu
+                  Your choice:""";
+        System.out.print(prompt);
+        int choice = sc.nextInt();
+        sc.nextLine();
+        return choice;
+    }
 
+    private static int reportsMenuPicker(Scanner sc) {
+        String prompt = """
                 REPORTS ---
-                 13. Show issued books
-                 14. Show books issued by member
-                 15. Show overdue books
-                 16. Most borrowed books (top 3)
-
-                OTHER ---
-                  0. Exit
-
-                Your choice: """;
+                  1. Show issued books
+                  2. Show books issued by member
+                  3. Show overdue books
+                  4. Most borrowed books (top 3)
+                  0. Back to main menu
+                  Your choice:""";
         System.out.print(prompt);
         int choice = sc.nextInt();
         sc.nextLine();
@@ -99,6 +174,6 @@ public class App
     }
 
     static void greet(){
-        System.out.println("Welcome to Library Management System.\n.\n.\n.\nEnter your email :");
+        System.out.println("Welcome to Library Management System.\n\nEnter your email :");
     }
 }

@@ -5,6 +5,10 @@ public class BookShow {
     int id;
     String author;
 
+    
+    protected  BookShow() {
+    }
+
     public BookShow(String author, int id, String title) {
         this.author = author;
         this.id = id;
